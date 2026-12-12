@@ -8,6 +8,10 @@ const nextConfig = {
   reactStrictMode: true,
   // tell Next.js that THIS folder is the project root
   turbopack: { root: __dirname },
+
+  // --- Cloudflare: build the site as plain static files into the "out" folder
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

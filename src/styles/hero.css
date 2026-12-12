@@ -1,0 +1,16 @@
+.hero{height:100vh;min-height:620px;background:linear-gradient(180deg,#cdeaff 0%,#7cc8f7 55%,#2f9fe6 100%);overflow:hidden}
+.ghost{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--serif);font-weight:600;font-size:clamp(84px,19vw,300px);line-height:.88;letter-spacing:-.03em;color:rgba(255,255,255,.42);white-space:nowrap;user-select:none;z-index:1}
+.ghost .l2{color:rgba(255,255,255,.26);font-style:italic}
+.drops{position:absolute;inset:0;z-index:2;overflow:hidden}
+.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,rgba(255,255,255,.92) 40%,rgba(255,255,255,.55) 100%);box-shadow:0 6px 18px rgba(6,47,82,.14)}
+.hero-copy{position:absolute;left:0;right:0;bottom:11vh;z-index:3;text-align:center;color:var(--navy);font-weight:500;letter-spacing:.08em;font-size:clamp(12px,1.1vw,15px)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.scroll-cue i{width:1px;height:42px;background:var(--navy);transform-origin:top;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.ripples{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1;pointer-events:none}
+.ripples i{position:absolute;left:0;top:0;width:min(62vw,660px);aspect-ratio:1.31;border:2px solid rgba(255,255,255,.6);border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.45);animation:ripple 7s ease-out infinite}
+.ripples i:nth-child(2){animation-delay:2.3s}
+.ripples i:nth-child(3){animation-delay:4.6s}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(.45);opacity:.75}100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripples i{animation:none}}

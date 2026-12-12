@@ -1,0 +1,23 @@
+.journey{background:#0a5a9e;color:#fff;padding-top:60px}
+.journey::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 82% 48%,rgba(80,175,240,.55),transparent 70%);pointer-events:none}
+.journey .grid{min-height:auto}
+.journey .eyebrow{color:#9fd8ff}
+.step{min-height:340px}
+.step-count{font-size:14px;letter-spacing:.14em;color:#bfe6ff}
+.step-count b{font-size:15px;color:#fff}
+.step-big{font-family:var(--serif);font-weight:600;font-size:clamp(56px,9vw,132px);line-height:1;letter-spacing:-.03em;margin-top:10px}
+.step-label{font-size:14px;color:#bfe6ff;margin-top:6px;min-height:22px}
+.step h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(26px,3vw,40px);margin-top:26px}
+.step-text{max-width:470px;margin-top:10px;color:#dff1ff;font-size:clamp(15px,1.25vw,18px)}
+.dots{display:flex;gap:10px;margin-top:30px}
+.dots li{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.28);transition:background .35s,width .35s}
+.dots li.on{background:#fff;width:64px}
+.milkbar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.14)}
+.milkbar span{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.note{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;color:#9fd8ff}
+
+
+@media (max-width:860px){
+  .journey .pin{align-items:flex-end;padding-bottom:9vh}
+  .step{min-height:300px}
+}

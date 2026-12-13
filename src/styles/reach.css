@@ -10,8 +10,9 @@
 
 
 @media (max-width:860px){
-  .reach .grid{display:block;padding-top:34vh;min-height:auto}
-  .reach{padding-bottom:70px}
+  .reach{padding:50px 0 64px}
+  .reach .grid{display:block;padding-top:80px;min-height:auto}
   .stats{gap:10px}
   .stat{padding:16px}
+  .stat > span{font-size:12.5px}
 }

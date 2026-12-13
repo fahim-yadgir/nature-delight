@@ -5,6 +5,7 @@
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { steps } from "@/data/content";
+import { getVH, isMobile } from "@/lib/viewport";
 import Wave from "./Wave";
 
 const pad = (n) => String(n + 1).padStart(2, "0");
@@ -23,7 +24,8 @@ export default function Journey() {
       ScrollTrigger.create({
         trigger: pin.current,
         start: "top top",
-        end: () => "+=" + Math.round(window.innerHeight * 0.8 * steps.length), // scroll length
+        // scroll length (a little shorter on phones)
+        end: () => "+=" + Math.round(getVH() * (isMobile() ? 0.65 : 0.8) * steps.length),
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,

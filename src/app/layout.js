@@ -14,7 +14,7 @@ export const metadata = {
   icons: { icon: "/assets/logo.png" },
 };
 
-export const viewport = { width: "device-width", initialScale: 1 };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#2a97e2" };
 
 export default function RootLayout({ children }) {
   return (

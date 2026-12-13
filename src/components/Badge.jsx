@@ -26,6 +26,7 @@
 import { useRef, useEffect } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { desktopPoses, mobilePoses, poseOrder } from "@/data/badgePoses";
+import { isMobile } from "@/lib/viewport";
 
 const TRAIL_LAG = [0.16, 0.09, 0.05]; // smaller = trails further behind
 const TRAIL_ALPHA = [0.5, 0.32, 0.2];
@@ -130,7 +131,6 @@ export default function Badge() {
         const section = (id) => document.getElementById(id);
         const num = (v) => (typeof v === "function" ? v() : v);
         const KEYS = ["x", "y", "scale", "rotation", "rotationY"];
-        const ease = gsap.parseEase("power2.inOut");
 
         // One ScrollTrigger per section change. It does NOT animate anything itself –
         // it only remembers how far (0 → 1) we are between two poses.
@@ -157,7 +157,7 @@ export default function Badge() {
           if (k < 0) return KEYS.map((key) => num(poses.hero[key]));
           const from = poses[poseOrder[k]];
           const to = poses[poseOrder[k + 1]];
-          const p = ease(Math.min(1, progress[k]));
+          const p = gsap.parseEase(to.ease || "power2.inOut")(Math.min(1, progress[k]));
           return KEYS.map((key) => num(from[key]) + (num(to[key]) - num(from[key])) * p);
         };
 
@@ -256,6 +256,16 @@ export default function Badge() {
         lastX = bx; lastY = by;
 
         if (locked.current) return; // landed on Contact -> everything stays still
+
+        // phones: lighter effect (small lean only, no trail, no blur) = smoother scrolling
+        if (isMobile()) {
+          gsap.set(fx.current, {
+            skewX: clamp(-7, 7, -vx * 0.12),
+            scaleX: 1 + Math.min(Math.abs(vx) * 0.003, 0.06),
+            scaleY: 1,
+          });
+          return;
+        }
 
         const speed = Math.hypot(vx, vy);
         gsap.set(fx.current, {

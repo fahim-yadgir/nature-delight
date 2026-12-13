@@ -18,6 +18,12 @@
 
 
 @media (max-width:860px){
-  .journey .pin{align-items:flex-end;padding-bottom:9vh}
-  .step{min-height:300px}
+  .journey{padding-top:0}
+  .journey .pin{align-items:flex-end;padding-bottom:max(7svh,46px)}
+  .step{min-height:0}
+  .step-big{font-size:clamp(46px,14vw,72px)}
+  .step h3{margin-top:18px}
+  .step-text{font-size:15px}
+  .dots{margin-top:22px}
+  .note{bottom:14px}
 }

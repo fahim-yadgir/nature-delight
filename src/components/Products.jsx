@@ -12,10 +12,12 @@
    So while you are "inside" a category the scroll changes that
    category's product + image, and when its last product is reached the
    next category begins. Click any name on the left to jump there.
+   Phones: swipe the card left / right to change product.
 ------------------------------------------------------------------- */
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { scrollTo } from "@/lib/scroll";
+import { getVH, isMobile } from "@/lib/viewport";
 import { productCategories as cats, upcomingProducts, SHOW_IMAGE_HINTS } from "@/data/content";
 import PackArt from "./PackArt";
 import Wave from "./Wave";
@@ -44,7 +46,8 @@ export default function Products() {
       stRef.current = ScrollTrigger.create({
         trigger: pin.current,
         start: "top top",
-        end: () => "+=" + Math.round(window.innerHeight * 0.5 * TOTAL), // scroll length
+        // scroll length (a little shorter on phones)
+        end: () => "+=" + Math.round(getVH() * (isMobile() ? 0.42 : 0.5) * TOTAL),
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -81,12 +84,29 @@ export default function Products() {
         gsap.to(root.current, { backgroundColor: cats[flat[idx].ci].tint, duration: 0.9, ease: "power2.out" });
         gsap.fromTo(".pcat", { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
         gsap.fromTo(".pimg", { scale: 0.88 }, { scale: 1, duration: 0.9, ease: "elastic.out(1,0.5)" });
+        try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} // tiny tap on Android phones
       }
       // tell the logo to pulse (bigger splash on a new category)
       window.dispatchEvent(new CustomEvent("badge:pulse", { detail: { burst: newCategory, strength: 0.5 } }));
     },
     { dependencies: [idx], scope: root }
   );
+
+  // phones: swipe the card left / right to go to the next / previous product
+  const swipe = useRef({ x: 0, y: 0 });
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    swipe.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - swipe.current.x;
+    const dy = t.clientY - swipe.current.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const next = idx + (dx < 0 ? 1 : -1);
+      if (next >= 0 && next < TOTAL) jump(next);
+    }
+  };
 
   // jump to a product (or to the start of a category) by scrolling there
   const jump = (flatIndex) => {
@@ -132,7 +152,7 @@ export default function Products() {
 
           {/* ---------- right: product card ---------- */}
           <div className="pstage">
-            <article className="pcard">
+            <article className="pcard" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
               <div className="pcard-top">
                 <span className="pcat">{cat.short || cat.name}</span>
                 <span className="pcount"><b>{pad(ii)}</b> / {pad(cat.items.length - 1)}</span>
@@ -169,6 +189,7 @@ export default function Products() {
                   </li>
                 ))}
               </ul>
+              <p className="swipe-hint">Swipe the card or keep scrolling</p>
             </article>
           </div>
         </div>

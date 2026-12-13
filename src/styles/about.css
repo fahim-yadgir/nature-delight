@@ -10,5 +10,7 @@
 
 
 @media (max-width:860px){
-  .about .grid{padding-top:30vh;min-height:auto}
+  .about{padding-bottom:70px}
+  .about .grid{padding-top:96px;min-height:auto}
+  .facts{gap:22px}
 }
